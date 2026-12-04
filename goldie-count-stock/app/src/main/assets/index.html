@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Goldie Count Stock</title>
+<style>
+:root{--bg:#121316;--card:#1d1e23;--edge:rgba(214,164,50,.35);--gold:#f2b632;--gold-hi:#ffd97a;--ink:#ece6d6;--ink2:#a69f8c;--ink3:#6f6a5c;--bad:#ff6a60;--ok:#8fd18f;
+--metal:linear-gradient(180deg,#fff1b0 0%,#f2cf63 22%,#d6a432 50%,#b9862a 62%,#e7c255 88%,#f6dd85 100%)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Roboto,sans-serif}
+body{display:flex;flex-direction:column;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);gap:10px;overflow:hidden}
+header{display:flex;align-items:center;gap:10px;padding-top:8px}
+.logo{width:34px;height:34px;border-radius:50%;background:var(--metal);box-shadow:0 0 12px rgba(242,182,50,.5);display:grid;place-items:center;color:#2b1e02;font-weight:800}
+h1{font-size:18px;margin:0;flex:1}
+h1 small{display:block;font-weight:400;font-size:11.5px;color:var(--ink3)}
+.syncb{border-radius:18px;border:1px solid #9c7420;background:var(--metal);color:#2b1e02;font:700 14px system-ui;padding:8px 16px;min-height:36px}
+.ib{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold);font:italic 700 17px Georgia,serif}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button,.btn{border-radius:10px;border:1px solid #9c7420;background:var(--card);color:var(--ink2);padding:11px 6px;font:600 15px system-ui;min-height:44px}
+.seg button.on,.btn{background:var(--metal);color:#2b1e02}
+.btn.ghost{background:none;color:var(--gold);border-color:var(--edge)}
+label.f{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:0 0 4px}
+input[type=text],input[type=number],input[type=search],textarea{width:100%;font:inherit;font-size:18px;color:var(--ink);background:#0c0d10;border:1px solid var(--edge);border-radius:10px;padding:11px 12px}
+input:focus{outline:2px solid var(--gold)}
+.item b{font-size:18px;display:block;overflow-wrap:anywhere}
+.item small{color:var(--ink2)}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}
+.msg{min-height:20px;font-size:14px}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.list{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.list div{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:6px 8px;border:1px solid rgba(214,164,50,.2);border-radius:8px}
+.list b{color:var(--gold);white-space:nowrap}
+.banner{font-size:12px;color:var(--ink3);text-align:center;padding-bottom:6px}
+dialog{max-width:92vw;background:var(--card);color:var(--ink);border:1px solid var(--gold);border-radius:14px;padding:16px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h3{margin:0 0 8px;color:var(--gold)}dialog p{margin:0 0 10px;font-size:14px;color:var(--ink2)}
+.top{display:flex;gap:8px}.top>*{flex:1}
+[hidden]{display:none!important}
+</style></head>
+<body>
+<header><div class="logo">G</div><h1>Goldie Count Stock<small id="today">0 counted today</small></h1><button class="syncb" id="syncTop">Sync</button><button class="ib" id="info" aria-label="Help">i</button></header>
+
+<div class="seg" id="how"><button id="rep" class="on">Replace number</button><button id="add">Add to number</button></div>
+
+<div class="card">
+  <label class="f" for="scan">Scan or type a barcode, then press Enter</label>
+  <input type="search" id="scan" inputmode="none" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="Scan barcode">
+</div>
+
+<div class="card item" id="itemCard" hidden>
+  <b id="iname"></b><small id="imeta"></small>
+  <div class="seg" style="margin:10px 0" id="unit"><button id="uItem" class="on">Item</button><button id="uWt">Weighted (lb)</button></div>
+  <label class="f" for="qty" id="qlabel">How many?</label>
+  <input type="number" id="qty" inputmode="decimal" step="any" min="0">
+  <div class="row" style="margin-top:10px"><button class="btn" id="save">Save count</button><button class="btn ghost" id="skip">Cancel</button></div>
+</div>
+<div class="msg" id="msg" aria-live="polite"></div>
+
+<div class="top">
+  <button class="btn ghost" id="undo" disabled>Undo last</button>
+    <button class="btn ghost" id="cat">Item list</button>
+</div>
+<div class="list" id="list"></div>
+<div class="banner">Saved on this device only. Nothing is sent to Bodega.</div>
+
+<dialog id="dHelp"><h3>Count stock</h3>
+<p>Scan an item, type how many, press Enter. <b>Replace number</b> sets the stock to what you type: you count 12 bags, stock becomes 12. <b>Add to number</b> adds a delivery: 5 more arrive, stock goes up by 5.</p>
+<p>Pick <b>Item</b> for packages or <b>Weighted</b> for pounds. Unknown barcodes go to a Check later list. Counts stay on this device until you press Sync. Press and hold the screen for 1 second to leave the app.</p>
+<button class="btn" onclick="dHelp.close()">Got it</button></dialog>
+
+<dialog id="dCat"><h3>Item list</h3>
+<p id="catInfo"></p>
+<p>Load the item list from a CSV file (name, barcode, price, stock columns). Counts are matched to it by barcode.</p>
+<input type="file" id="file" accept=".csv,text/csv,text/plain" style="margin-bottom:10px;color:var(--ink2)">
+<div class="row"><button class="btn ghost" id="sample">Try sample items</button><button class="btn ghost" id="clear">Clear counts</button></div>
+<div class="row" style="margin-top:10px"><button class="btn" onclick="dCat.close()">Close</button></div></dialog>
+
+<dialog id="dExit"><h3>Leave Goldie Count Stock?</h3><p>Your counts stay saved on this device.</p><div class="row"><button class="btn ghost" onclick="dExit.close()">Stay</button><button class="btn" id="leave">Leave</button></div></dialog>
+
+<dialog id="dSend"><h3>Sync</h3><p id="sendInfo"></p>
+<div class="row"><button class="btn" id="doShare">Share</button><button class="btn ghost" id="doCopy">Copy</button></div>
+<div class="row" style="margin-top:10px"><button class="btn ghost" onclick="dSend.close()">Close</button></div></dialog>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var KEY='gcs.v1',D={items:[],events:[],later:[]};
+try{var raw=localStorage.getItem(KEY);if(raw)D=Object.assign(D,JSON.parse(raw))}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){msg('Could not save on this device.','bad')}}
+var mode='rep',unit='item',cur=null;
+function msg(t,c){var m=$('msg');m.textContent=t||'';m.className='msg '+(c||'')}
+function dayStart(){var d=new Date();d.setHours(0,0,0,0);return d.getTime()}
+function digits(s){return String(s||'').replace(/\D/g,'')}
+function variants(c){c=digits(c);var out={};if(!c)return out;var a=[c,c.replace(/^0+/,'')];if(c.length===14)a.push(c.slice(1));a.slice().forEach(function(x){if(x.length>1)a.push(x.slice(0,-1))});a.forEach(function(x){if(x)out[x]=1});return out}
+function find(code){var d=digits(code);if(!d)return null;var ex=D.items.filter(function(i){return digits(i.code)===d});if(ex.length===1)return ex[0];if(ex.length>1)return null;
+ var v=variants(code),m=D.items.filter(function(i){var w=variants(i.code);return Object.keys(v).some(function(k){return w[k]})});return m.length===1?m[0]:null}
+function render(){
+ var t=D.events.filter(function(e){return e.ts>=dayStart()}).length;$('today').textContent=t+' count'+(t===1?'':'s')+' today';
+ var l=$('list');l.textContent='';
+ D.events.slice(-30).reverse().forEach(function(e){var r=document.createElement('div'),a=document.createElement('span'),b=document.createElement('b');a.textContent=e.name;b.textContent=(e.how==='add'?'+':'= ')+e.qty+(e.unit==='lb'?' lb':'');r.append(a,b);l.append(r)});
+ if(!D.events.length){var p=document.createElement('div');p.textContent='No counts yet. Scan an item to start.';l.append(p)}
+ $('undo').disabled=!D.events.length;
+ $('catInfo').textContent=D.items.length+' items loaded, '+D.later.length+' on the Check later list.';
+}
+function setMode(m){mode=m;$('rep').classList.toggle('on',m==='rep');$('add').classList.toggle('on',m==='add');if(cur)showItem()}
+function setUnit(u){unit=u;$('uItem').classList.toggle('on',u==='item');$('uWt').classList.toggle('on',u==='lb');updateQ()}
+function updateQ(){$('qlabel').textContent=unit==='lb'?'How many pounds?':(mode==='add'?'How many came in?':'How many on the shelf?')}
+function showItem(){var it=cur;$('itemCard').hidden=false;$('iname').textContent=it.name;
+ var bits=[];if(it.price)bits.push('$'+Number(it.price).toFixed(2));bits.push(it.stock==null?'Not counted yet':'Stock: '+it.stock+(it.byWeight?' lb':''));$('imeta').textContent=bits.join('  ·  ');
+ setUnit(it.byWeight?'lb':'item');updateQ();$('qty').value='';setTimeout(function(){$('qty').focus()},0)}
+function scan(){var c=$('scan').value.trim();$('scan').value='';if(!c)return;
+ var it=find(c);if(!it){cur=null;$('itemCard').hidden=true;D.later.push({code:c,ts:Date.now()});persist();render();msg('Barcode '+c+' is not in the item list. Added to Check later.','bad');$('scan').focus();return}
+ cur=it;msg('');showItem()}
+function save(){if(!cur)return;var v=parseFloat($('qty').value);if(!(v>=0)){msg('Type a number first.','bad');$('qty').focus();return}
+ var before=cur.stock==null?0:cur.stock,after=mode==='add'?Math.round((before+v)*1000)/1000:v;
+ D.events.push({ts:Date.now(),name:cur.name,code:cur.code,how:mode,unit:unit,qty:v,before:cur.stock==null?null:cur.stock,after:after,wasWeight:!!cur.byWeight});
+ cur.stock=after;cur.byWeight=unit==='lb';cur.countedTs=Date.now();persist();msg(cur.name+' = '+after,'ok');cur=null;$('itemCard').hidden=true;render();$('scan').focus()}
+function undo(){var e=D.events.pop();if(!e)return;var it=D.items.filter(function(i){return i.code===e.code&&i.name===e.name})[0];if(it){it.stock=e.before;it.byWeight=e.wasWeight}persist();render();msg('Undid '+e.name,'ok');$('scan').focus()}
+function parseCSV(t){var rows=[],r=[],f='',q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);f='';if(r.length>1||r[0])rows.push(r);r=[]}else f+=c}
+ if(f||r.length){r.push(f);rows.push(r)}return rows}
+function loadCSV(text){var rows=parseCSV(text);if(rows.length<2){msg('That file has no items.','bad');return}
+ var h=rows[0].map(function(x){return x.toLowerCase().trim()});function col(re){for(var i=0;i<h.length;i++)if(re.test(h[i]))return i;return -1}
+ var n=col(/name|item|product|description/),b=col(/barcode|upc|code|gtin|sku/),p=col(/price|retail/),s=col(/stock|qty|quantity|on hand/);
+ if(n<0||b<0){msg('Need a name column and a barcode column.','bad');return}
+ var prev={};D.items.forEach(function(i){prev[i.code]=i});
+ D.items=rows.slice(1).filter(function(r){return r[n]&&r[b]}).map(function(r){var o=prev[r[b]];var st=s>=0&&r[s]!==''&&!isNaN(parseFloat(r[s]))?parseFloat(r[s]):null;return{name:r[n].trim(),code:r[b].trim(),price:p>=0?parseFloat(String(r[p]).replace(/[^0-9.]/g,''))||0:0,stock:o&&o.countedTs?o.stock:st,byWeight:o?o.byWeight:false,countedTs:o?o.countedTs:null}});
+ persist();render();msg(D.items.length+' items loaded.','ok')}
+function csvOut(){var q=function(x){x=String(x==null?'':x);return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x};
+ var lines=['time,name,barcode,mode,unit,entered,before,after'];D.events.forEach(function(e){lines.push([new Date(e.ts).toISOString(),e.name,e.code,e.how==='add'?'add':'replace',e.unit==='lb'?'weighted':'item',e.qty,e.before,e.after].map(q).join(','))});
+ if(D.later.length){lines.push('');lines.push('check later barcode,time');D.later.forEach(function(x){lines.push(q(x.code)+','+new Date(x.ts).toISOString())})}return lines.join('\n')}
+$('scan').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();scan()}});
+$('qty').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();save()}if(e.key==='w'||e.key==='W'){e.preventDefault();setUnit('lb')}if(e.key==='i'||e.key==='I'){e.preventDefault();setUnit('item')}});
+$('save').onclick=save;$('skip').onclick=function(){cur=null;$('itemCard').hidden=true;msg('');$('scan').focus()};
+$('rep').onclick=function(){setMode('rep')};$('add').onclick=function(){setMode('add')};
+$('uItem').onclick=function(){setUnit('item')};$('uWt').onclick=function(){setUnit('lb')};
+$('undo').onclick=undo;$('info').onclick=function(){$('dHelp').showModal()};
+$('cat').onclick=function(){render();$('dCat').showModal()};
+$('file').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){loadCSV(String(r.result));$('dCat').close()};r.readAsText(f)};
+$('sample').onclick=function(){loadCSV('name,barcode,price,stock\nSample Jasmine Rice 5 lb,000000000017,7.99,\nSample Soy Sauce 16 oz,000000000024,3.49,\nSample Frozen Milkfish,000000000031,5.99,\n');$('dCat').close()};
+$('clear').onclick=function(){D.events=[];D.later=[];D.items.forEach(function(i){i.stock=null;i.countedTs=null});persist();render();$('dCat').close();msg('Counts cleared on this device.','ok')};
+$('syncTop').onclick=function(){$('sendInfo').textContent=D.events.length+' counts and '+D.later.length+' Check later barcodes ready to send.';$('dSend').showModal()};
+$('doShare').onclick=function(){var t=csvOut();if(window.GoldieApp&&GoldieApp.share){GoldieApp.share('Goldie Count Stock counts',t)}else if(navigator.share){navigator.share({title:'Goldie Count Stock counts',text:t}).catch(function(){})}else{$('doCopy').click()}};
+$('doCopy').onclick=function(){var t=csvOut();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('sendInfo').textContent='Copied.'}).catch(function(){$('sendInfo').textContent='Copy is not available here. Use Share.'})};
+document.addEventListener('click',function(e){if(!e.target.closest('input,button,dialog,textarea'))if(!$('itemCard').hidden)$('qty').focus();else $('scan').focus()});
+var lp=null;function lpStart(e){if(e.target.closest('dialog,input,textarea,button'))return;clearTimeout(lp);lp=setTimeout(function(){$('dExit').showModal()},1000)}function lpEnd(){clearTimeout(lp)}
+document.addEventListener('touchstart',lpStart,{passive:true});document.addEventListener('touchend',lpEnd);document.addEventListener('touchmove',lpEnd);document.addEventListener('mousedown',lpStart);document.addEventListener('mouseup',lpEnd);
+$('leave').onclick=function(){if(window.GoldieApp&&GoldieApp.exit)GoldieApp.exit();else $('dExit').close()};
+render();$('scan').focus();
+})();
+</script></body></html>
