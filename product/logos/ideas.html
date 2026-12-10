@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evolved Stock Count Logos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&family=Archivo+Black&family=Montserrat:wght@500;800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: recommendation up top, then a grid of 6 option cards, each shown big, at small sizes, and as a lockup on light and dark. */
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1b1d22;--mute:#5d6068;--line:#e2ded4;--gold:#b8901f;--night:#16181d;--cream:#f5efe0;
+--display:'Bricolage Grotesque','Trebuchet MS',sans-serif;--body:'DM Sans','Segoe UI',sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101216;--card:#1a1d23;--ink:#f1ede2;--mute:#a4a6ad;--line:#2b2f37;--gold:#e0b440;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101216;--card:#1a1d23;--ink:#f1ede2;--mute:#a4a6ad;--line:#2b2f37;--gold:#e0b440;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.5}
+main{max-width:1080px;margin:0 auto;padding:32px 16px 64px}
+h1{font-family:var(--display);font-size:clamp(28px,5vw,44px);margin:0 0 8px;text-wrap:balance;font-weight:800}
+h2{font-family:var(--display);font-size:22px;margin:0;font-weight:800}
+p{margin:0}
+.lede{color:var(--mute);max-width:62ch}
+.pick{margin:24px 0 32px;padding:20px;border:2px solid var(--gold);border-radius:14px;background:var(--card);display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.pick p{max-width:60ch}
+.pick b{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.card header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.num{font-family:var(--display);color:var(--gold);font-weight:800}
+.hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.hero svg.big{width:128px;height:128px;flex:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
+.sizes{display:flex;gap:14px;align-items:flex-end}
+.sizes svg{display:block}
+.note{color:var(--mute);font-size:14px}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.panel{border-radius:10px;padding:14px;display:flex;align-items:center;justify-content:center;min-height:84px;border:1px solid var(--line)}
+.panel.l{background:#fbfaf6;color:#16181d}
+.panel.d{background:#16181d;color:#f5efe0;border-color:#16181d}
+.lock{display:flex;align-items:center;gap:10px}
+.lock svg{width:44px;height:44px;flex:none}
+.wm{font-family:var(--display);line-height:1;display:flex;flex-direction:column;gap:3px}
+.wm .a{font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;opacity:.75}
+.wm .b{font-size:21px;font-weight:800;letter-spacing:-.01em}
+@media (max-width:480px){.panels{grid-template-columns:1fr}}
+.assist{margin-top:32px;display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;flex-wrap:wrap}
+.wl{width:100%;height:auto;display:block}
+.panel.w{padding:18px}.panel.w svg{max-width:100%}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d77a"/><stop offset=".5" stop-color="#d4a62e"/><stop offset="1" stop-color="#a87b14"/></linearGradient>
+<linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262a33"/><stop offset="1" stop-color="#121418"/></linearGradient>
+
+<!-- washer-fluid style marks, 200 box, black offset shadow like the original -->
+<symbol id="wa" viewBox="0 0 200 200"><path d="M108 8 C108 8 198 104 198 160 A90 90 0 0 1 18 160 C18 104 108 8 108 8Z" fill="#000"/>
+<clipPath id="cL"><rect x="0" y="0" width="100" height="200"/></clipPath><clipPath id="cR"><rect x="100" y="0" width="100" height="200"/></clipPath>
+<path id="dropP" d="M100 0 C100 0 190 96 190 152 A90 90 0 0 1 10 152 C10 96 100 0 100 0Z" fill="#8cc63f" clip-path="url(#cL)"/>
+<path d="M100 0 C100 0 190 96 190 152 A90 90 0 0 1 10 152 C10 96 100 0 100 0Z" fill="#6dcfe8" clip-path="url(#cR)"/>
+<path d="M60 118 L90 148 L146 84" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="wb" viewBox="0 0 200 200"><rect x="14" y="14" width="184" height="184" rx="26" fill="#000"/>
+<rect x="6" y="6" width="94" height="184" rx="0" fill="#8cc63f" clip-path="inset(0 0 0 0 round 26px 0 0 26px)"/>
+<path d="M32 6 H100 V190 H32 A26 26 0 0 1 6 164 V32 A26 26 0 0 1 32 6Z" fill="#8cc63f"/><path d="M100 6 H168 A26 26 0 0 1 194 32 V164 A26 26 0 0 1 168 190 H100Z" fill="#6dcfe8"/><rect x="96" y="6" width="8" height="184" fill="#fff"/>
+<g fill="#fff"><rect x="32" y="40" width="14" height="120" rx="3"/><rect x="54" y="40" width="8" height="120" rx="3"/><rect x="70" y="40" width="14" height="120" rx="3"/><rect x="116" y="40" width="8" height="120" rx="3"/><rect x="132" y="40" width="14" height="120" rx="3"/><rect x="154" y="40" width="8" height="120" rx="3"/></g></symbol>
+<symbol id="wc" viewBox="0 0 200 200"><g transform="translate(8 8)" fill="#000"><rect x="14" y="40" width="24" height="120" rx="12"/><rect x="50" y="40" width="24" height="120" rx="12"/><rect x="86" y="40" width="24" height="120" rx="12"/><rect x="122" y="40" width="24" height="120" rx="12"/></g>
+<g><rect x="14" y="40" width="24" height="120" rx="12" fill="#8cc63f"/><rect x="50" y="40" width="24" height="120" rx="12" fill="#8cc63f"/><rect x="86" y="40" width="24" height="120" rx="12" fill="#6dcfe8"/><rect x="122" y="40" width="24" height="120" rx="12" fill="#6dcfe8"/>
+<path d="M0 150 L160 50" stroke="#fff" stroke-width="12" stroke-linecap="round"/></g></symbol>
+
+<linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1a8"/><stop offset=".35" stop-color="#ffc926"/><stop offset=".7" stop-color="#e09a0c"/><stop offset="1" stop-color="#ffd54a"/></linearGradient>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b"/><feFlood flood-color="#ffb800" flood-opacity=".75"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<symbol id="ge" viewBox="0 0 200 200"><g fill="url(#gg)" filter="url(#glow)"><rect x="30" y="22" width="40" height="156" rx="14"/><rect x="30" y="22" width="140" height="38" rx="14"/><rect x="30" y="81" width="106" height="38" rx="14"/><rect x="30" y="140" width="140" height="38" rx="14"/></g></symbol>
+<symbol id="gc" viewBox="0 0 200 200"><g fill="url(#gg)" filter="url(#glow)"><rect x="22" y="120" width="48" height="48" rx="11"/><rect x="76" y="120" width="48" height="48" rx="11"/><rect x="130" y="120" width="48" height="48" rx="11"/><rect x="49" y="66" width="48" height="48" rx="11"/><rect x="103" y="66" width="48" height="48" rx="11"/><rect x="76" y="12" width="48" height="48" rx="11"/></g></symbol>
+<symbol id="gk" viewBox="0 0 200 200"><g filter="url(#glow)"><rect x="22" y="22" width="156" height="156" rx="40" fill="none" stroke="url(#gg)" stroke-width="22"/><path d="M58 104 L88 134 L144 68" fill="none" stroke="url(#gg)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></g></symbol>
+<symbol id="gs" viewBox="0 0 200 200"><g fill="url(#gg)" filter="url(#glow)"><rect x="20" y="158" width="160" height="20" rx="10"/><rect x="20" y="96" width="160" height="20" rx="10"/><rect x="20" y="34" width="160" height="20" rx="10"/><rect x="34" y="60" width="38" height="30" rx="8"/><rect x="82" y="60" width="38" height="30" rx="8"/><rect x="60" y="122" width="38" height="30" rx="8"/><rect x="108" y="122" width="38" height="30" rx="8"/><rect x="128" y="60" width="38" height="30" rx="8"/></g></symbol>
+<symbol id="gb" viewBox="0 0 200 200"><g fill="none" stroke="url(#gg)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"><path d="M26 74V40a14 14 0 0 1 14-14H74"/><path d="M126 26H160a14 14 0 0 1 14 14V74"/><path d="M174 126V160a14 14 0 0 1-14 14H126"/><path d="M74 174H40a14 14 0 0 1-14-14V126"/></g><rect x="26" y="88" width="148" height="24" rx="12" fill="url(#gg)" filter="url(#glow)"/></symbol>
+<symbol id="gt" viewBox="0 0 200 200"><g fill="url(#gg)" filter="url(#glow)"><rect x="30" y="30" width="26" height="140" rx="13"/><rect x="68" y="30" width="26" height="140" rx="13"/><rect x="106" y="30" width="26" height="140" rx="13"/><rect x="144" y="30" width="26" height="140" rx="13"/></g><path d="M14 150 L186 58" stroke="#fff" stroke-width="14" stroke-linecap="round" filter="url(#glow)"/></symbol>
+
+<symbol id="b1" viewBox="0 0 200 200"><g filter="url(#glow)"><rect x="14" y="14" width="172" height="172" rx="36" fill="url(#gg)"/></g><g fill="#05050f"><rect x="40" y="46" width="14" height="108" rx="3"/><rect x="62" y="46" width="7" height="108" rx="3"/><rect x="77" y="46" width="14" height="108" rx="3"/><rect x="109" y="46" width="7" height="108" rx="3"/><rect x="124" y="46" width="14" height="108" rx="3"/><rect x="146" y="46" width="14" height="108" rx="3"/></g></symbol>
+<symbol id="b2" viewBox="0 0 200 200"><g filter="url(#glow)"><rect x="20" y="20" width="160" height="160" rx="34" fill="none" stroke="url(#gg)" stroke-width="14"/><g fill="url(#gg)"><rect x="40" y="46" width="14" height="108" rx="3"/><rect x="62" y="46" width="7" height="108" rx="3"/><rect x="77" y="46" width="14" height="108" rx="3"/><rect x="109" y="46" width="7" height="108" rx="3"/><rect x="124" y="46" width="14" height="108" rx="3"/><rect x="146" y="46" width="14" height="108" rx="3"/></g></g></symbol>
+<symbol id="b3" viewBox="0 0 200 200"><g filter="url(#glow)"><path d="M50 14H100V186H50A36 36 0 0 1 14 150V50A36 36 0 0 1 50 14Z" fill="#c98a0a"/><path d="M100 14H150A36 36 0 0 1 186 50V150A36 36 0 0 1 150 186H100Z" fill="url(#gg)"/></g><rect x="96" y="14" width="8" height="172" fill="#05050f"/><g fill="#05050f"><rect x="40" y="46" width="14" height="108" rx="3"/><rect x="62" y="46" width="7" height="108" rx="3"/><rect x="77" y="46" width="14" height="108" rx="3"/><rect x="109" y="46" width="7" height="108" rx="3"/><rect x="124" y="46" width="14" height="108" rx="3"/><rect x="146" y="46" width="14" height="108" rx="3"/></g></symbol>
+<symbol id="b4" viewBox="0 0 200 200"><g filter="url(#glow)"><rect x="14" y="14" width="172" height="172" rx="36" fill="url(#gg)"/></g><g fill="#05050f"><rect x="40" y="46" width="14" height="108" rx="3"/><rect x="62" y="46" width="7" height="108" rx="3"/><rect x="77" y="46" width="14" height="108" rx="3"/><rect x="109" y="46" width="7" height="108" rx="3"/><rect x="124" y="46" width="14" height="108" rx="3"/><rect x="146" y="46" width="14" height="108" rx="3"/></g><rect x="4" y="90" width="192" height="20" rx="10" fill="#fff" filter="url(#glow)"/></symbol>
+
+<symbol id="h1" viewBox="0 0 200 200"><g filter="url(#glow)"><g fill="none" stroke="url(#gg)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M20 64V40a20 20 0 0 1 20-20H64"/><path d="M136 20H160a20 20 0 0 1 20 20V64"/><path d="M180 136V160a20 20 0 0 1-20 20H136"/><path d="M64 180H40a20 20 0 0 1-20-20V136"/></g><g fill="url(#gg)"><rect x="52" y="56" width="11" height="88" rx="2.5"/><rect x="70" y="56" width="6" height="88" rx="2.5"/><rect x="83" y="56" width="11" height="88" rx="2.5"/><rect x="108" y="56" width="6" height="88" rx="2.5"/><rect x="121" y="56" width="11" height="88" rx="2.5"/><rect x="139" y="56" width="9" height="88" rx="2.5"/></g></g></symbol>
+<symbol id="h2" viewBox="0 0 200 200"><g filter="url(#glow)"><g fill="none" stroke="url(#gg)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M20 64V40a20 20 0 0 1 20-20H64"/><path d="M136 20H160a20 20 0 0 1 20 20V64"/><path d="M180 136V160a20 20 0 0 1-20 20H136"/><path d="M64 180H40a20 20 0 0 1-20-20V136"/></g><rect x="38" y="42" width="124" height="116" rx="16" fill="url(#gg)"/></g><g fill="#05050f"><rect x="52" y="54" width="11" height="92" rx="2.5"/><rect x="70" y="54" width="6" height="92" rx="2.5"/><rect x="83" y="54" width="11" height="92" rx="2.5"/><rect x="108" y="54" width="6" height="92" rx="2.5"/><rect x="121" y="54" width="11" height="92" rx="2.5"/><rect x="139" y="54" width="9" height="92" rx="2.5"/></g></symbol>
+<symbol id="h3" viewBox="0 0 200 200"><g filter="url(#glow)"><g fill="none" stroke="url(#gg)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M20 64V40a20 20 0 0 1 20-20H64"/><path d="M136 20H160a20 20 0 0 1 20 20V64"/><path d="M180 136V160a20 20 0 0 1-20 20H136"/><path d="M64 180H40a20 20 0 0 1-20-20V136"/></g><g fill="url(#gg)"><rect x="52" y="56" width="11" height="88" rx="2.5"/><rect x="70" y="56" width="6" height="88" rx="2.5"/><rect x="83" y="56" width="11" height="88" rx="2.5"/><rect x="108" y="56" width="6" height="88" rx="2.5"/><rect x="121" y="56" width="11" height="88" rx="2.5"/><rect x="139" y="56" width="9" height="88" rx="2.5"/></g></g><rect x="26" y="90" width="148" height="20" rx="10" fill="#fff" filter="url(#glow)" opacity=".95"/></symbol>
+
+<symbol id="s1" viewBox="0 0 200 200"><g fill="none" stroke="#f5efe0" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M20 64V40a20 20 0 0 1 20-20H64"/><path d="M136 20H160a20 20 0 0 1 20 20V64"/><path d="M180 136V160a20 20 0 0 1-20 20H136"/><path d="M64 180H40a20 20 0 0 1-20-20V136"/></g><rect x="24" y="88" width="152" height="24" rx="12" fill="url(#gg)" filter="url(#glow)"/></symbol>
+<symbol id="s2" viewBox="0 0 200 200"><g filter="url(#glow)"><g fill="none" stroke="url(#gg)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M20 64V40a20 20 0 0 1 20-20H64"/><path d="M136 20H160a20 20 0 0 1 20 20V64"/><path d="M180 136V160a20 20 0 0 1-20 20H136"/><path d="M64 180H40a20 20 0 0 1-20-20V136"/></g></g><rect x="24" y="88" width="152" height="24" rx="12" fill="url(#gg)" filter="url(#glow)"/></symbol>
+<symbol id="s3" viewBox="0 0 200 200"><g fill="none" stroke="#f5efe0" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M20 64V40a20 20 0 0 1 20-20H64"/><path d="M136 20H160a20 20 0 0 1 20 20V64"/><path d="M180 136V160a20 20 0 0 1-20 20H136"/><path d="M64 180H40a20 20 0 0 1-20-20V136"/></g><g fill="#ffc926" opacity=".35"><rect x="52" y="58" width="11" height="84" rx="2.5"/><rect x="70" y="58" width="6" height="84" rx="2.5"/><rect x="83" y="58" width="11" height="84" rx="2.5"/><rect x="108" y="58" width="6" height="84" rx="2.5"/><rect x="121" y="58" width="11" height="84" rx="2.5"/><rect x="139" y="58" width="9" height="84" rx="2.5"/></g><rect x="24" y="88" width="152" height="24" rx="12" fill="url(#gg)" filter="url(#glow)"/></symbol>
+<!-- 1 Tally Slash -->
+<symbol id="i1" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="url(#night)"/>
+<g fill="url(#gold)"><rect x="25" y="26" width="8" height="48" rx="4"/><rect x="38" y="26" width="8" height="48" rx="4"/><rect x="51" y="26" width="8" height="48" rx="4"/><rect x="64" y="26" width="8" height="48" rx="4"/></g>
+<path d="M17 66 L80 34" stroke="#f5efe0" stroke-width="7" stroke-linecap="round"/></symbol>
+<!-- 2 Shelf Check -->
+<symbol id="i2" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="url(#night)"/>
+<rect x="20" y="70" width="60" height="7" rx="3.5" fill="#f5efe0"/>
+<path d="M28 48 L44 62 L74 26" fill="none" stroke="url(#gold)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<!-- 3 Scan Bars -->
+<symbol id="i3" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="url(#night)"/>
+<g fill="#f5efe0"><rect x="20" y="30" width="5" height="40" rx="1.5"/><rect x="29" y="30" width="9" height="40" rx="1.5"/><rect x="42" y="30" width="4" height="40" rx="1.5"/><rect x="62" y="30" width="5" height="40" rx="1.5"/><rect x="71" y="30" width="9" height="40" rx="1.5"/></g>
+<rect x="50" y="20" width="8" height="60" rx="4" fill="url(#gold)"/></symbol>
+<!-- 4 Row E -->
+<symbol id="i4" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="url(#night)"/>
+<rect x="24" y="24" width="10" height="52" rx="4" fill="#f5efe0"/>
+<rect x="24" y="24" width="52" height="10" rx="4" fill="url(#gold)"/><rect x="24" y="45" width="38" height="10" rx="4" fill="url(#gold)"/><rect x="24" y="66" width="52" height="10" rx="4" fill="url(#gold)"/></symbol>
+<!-- 5 Scan Frame -->
+<symbol id="i5" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="url(#night)"/>
+<g fill="none" stroke="#f5efe0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 38V24H36"/><path d="M64 24H78V38"/><path d="M78 62V76H64"/><path d="M36 76H22V62"/></g>
+<rect x="22" y="46" width="56" height="8" rx="4" fill="url(#gold)"/></symbol>
+<!-- 6 Crate Stack -->
+<symbol id="i6" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="url(#night)"/>
+<g fill="#f5efe0"><rect x="17" y="58" width="20" height="20" rx="4"/><rect x="40" y="58" width="20" height="20" rx="4"/><rect x="63" y="58" width="20" height="20" rx="4"/><rect x="28.5" y="36" width="20" height="20" rx="4"/><rect x="51.5" y="36" width="20" height="20" rx="4"/></g>
+<rect x="40" y="14" width="20" height="20" rx="4" fill="url(#gold)"/></symbol>
+<!-- assistant -->
+<symbol id="ia" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="url(#gold)"/><path d="M50 18 C52 38 62 48 82 50 C62 52 52 62 50 82 C48 62 38 52 18 50 C38 48 48 38 50 18Z" fill="#16181d"/></symbol>
+</defs>
+</svg>
+<main>
+<h1>Evolved Stock Count logo options</h1>
+<section class="pick" style="margin-top:24px;border-color:#ffc926">
+<div style="background:#05050f;border-radius:12px;padding:12px;flex:none"><svg width="84" height="84" aria-hidden="true"><use href="#s1" width="84" height="84"/></svg></div>
+<div><h2>Scan Frame, final versions</h2>
+<p>Got it, you meant the scan frame from your screenshot: white corners with a gold beam. Option 1 is exactly that, now on your black background with the Evolved lettering. Options 2 and 3 push the gold further. <b>My pick: 2, Gold Frame.</b> It keeps the gold branding strongest, and the screenshot's white corners would look the least like gold on the home screen.</p></div></section>
+<div class="grid" id="sgrid" style="margin-bottom:8px"></div>
+<h2 style="margin:40px 0 6px">Earlier barcode and frame versions</h2>
+<section class="pick" style="margin-top:24px;border-color:#ffc926">
+<div style="background:#05050f;border-radius:12px;padding:12px;flex:none"><svg width="84" height="84" aria-hidden="true"><use href="#h1" width="84" height="84"/></svg></div>
+<div><h2>Barcode plus Scan Frame, in gold</h2>
+<p>I read your note as liking the scanner corners too, so these combine both: the barcode inside the gold scan corners. <b>My pick: 1, Barcode in Frame.</b> It says "scan and count" in one shape and keeps the gold glow. If you meant a different one, tell me the number and I'll switch.</p></div></section>
+<div class="grid" id="hgrid" style="margin-bottom:8px"></div>
+<h2 style="margin:40px 0 6px">Earlier barcode box versions</h2>
+<section class="pick" style="margin-top:24px;border-color:#ffc926">
+<div style="background:#05050f;border-radius:12px;padding:12px;flex:none"><svg width="84" height="84" aria-hidden="true"><use href="#b1" width="84" height="84"/></svg></div>
+<div><h2>Barcode Box in gold</h2>
+<p>Your pick, rebuilt in the glowing gold. Four takes below. <b>My pick: 1, Solid Gold.</b> It is the boldest, reads clearly at 16 px, and feels closest to your G. Option 4 adds a scan beam and is nice on the splash screen, but it gets busy small.</p></div></section>
+<div class="grid" id="bgrid" style="margin-bottom:8px"></div>
+<h2 style="margin:40px 0 6px">Earlier gold ideas</h2>
+<section class="pick" style="margin-top:24px">
+<div style="background:#05050f;border-radius:12px;padding:12px;flex:none"><svg width="84" height="84" aria-hidden="true"><use href="#gc" width="84" height="84"/></svg></div>
+<div><h2>New ideas in your black, glowing gold style</h2>
+<p>Your own layout, with no Goldie and no G: a gold mark, white EVOLVED, and gold STOCK COUNT under it. <b>My pick: 2, Crate Stack.</b> It looks like stock at once, stays readable small, and the gold crate shapes carry the same glow as your G. Second: 1, Gold E, because it ties straight to the Evolved name.</p></div></section>
+<div class="grid" id="ggrid" style="margin-bottom:8px"></div>
+<h2 style="margin:40px 0 6px">Washer fluid style</h2>
+<section>
+<h2 style="display:none">Washer fluid style</h2>
+<p class="lede">Same heavy black EVOLVED as your washer fluid logo, with "STOCK COUNT" in the same spaced light lettering, split green and blue like "BIO-BASED WASHER FLUID". Three marks to choose from, plus a wordmark with no mark.</p>
+<div class="grid" id="wgrid" style="margin-top:16px"></div></section>
+<h2 style="margin:40px 0 6px">Earlier dark and gold concepts</h2>
+
+<p class="lede">Six app icon concepts, each with a wordmark lockup. The icon stays dark with gold so the app keeps the brushed gold feel of the current screens, without using the Goldie G. Each option is shown big, at real app sizes, and on light and dark backgrounds.</p>
+
+<section class="pick">
+<svg width="84" height="84" aria-hidden="true"><use href="#i6" width="84" height="84"/></svg>
+<div><h2>My pick: 6, Crate Stack</h2>
+<p>It says inventory at a glance and the gold crate on top reads as "counted." It stays clear at 16 pixels and nothing in it looks like another brand. Second choice is 2, Shelf Check, which is the simplest and strongest at tiny sizes. I would skip 3, since barcode marks are common in this space and it is the easiest to confuse with someone else.</p></div>
+</section>
+
+<div class="grid" id="grid"></div>
+
+<section class="assist">
+<svg width="72" height="72" aria-hidden="true"><use href="#ia" width="72" height="72"/></svg>
+<div><h2>Assistant badge for Goldie</h2><p class="note">Goldie stays as the in-app helper's name only. This gold sparkle badge is a simple replacement for the G logo, used beside chat messages and not as the app icon.</p></div>
+</section>
+</main>
+<script>
+const opts=[
+["1","Tally Slash","Four tally bars with a gold slash. Counting, said the way a person counts. Bold and friendly, a little busy at 16 pixels."],
+["2","Shelf Check","A gold check sitting on a shelf. Simplest of the six and the clearest at tiny sizes."],
+["3","Scan Bars","Barcode bars with one gold bar standing out. Obvious meaning, but the least unique."],
+["4","Row E","The E from Evolved built from three shelf rows. Ties to the Evolved brand and still reads as stock."],
+["5","Scan Frame","Scanner corners with a gold laser line. Says scan first. Needs the frame to stay clean to look sharp."],
+["6","Crate Stack","Stacked crates with a gold one on top. Counted stock, building upward. My pick."]
+];
+
+const W=[["A","Check Drop","The exact drop shape from your washer fluid logo, half green and half blue, with a white check for counted. Closest family match.","wa"],
+["B","Barcode Box","A square split green and blue with white barcode bars. Reads as scan and stock right away.","wb"],
+["C","Tally Slash","Four tally marks in green and blue with a white slash. Counting at a glance.","wc"],
+["D","Wordmark Only","Just EVOLVED over STOCK COUNT, no mark. Cleanest, closest to the washer fluid layout, and good for app screens.",""]];
+function lockup(mark,dark){const ink=dark?'#f5efe0':'#000';const shift=mark?270:0;const w=mark?710:960;
+return `<svg class="wl" viewBox="0 0 1000 300" role="img" aria-label="Evolved Stock Count">${mark?`<use href="#${mark}" x="10" y="40" width="220" height="220"/>`:''}
+<text x="${mark?270:20}" y="190" font-family="'Archivo Black','Arial Black',Impact,sans-serif" font-size="165" fill="${ink}" textLength="${mark?710:960}" lengthAdjust="spacingAndGlyphs">EVOLVED</text>
+<text x="${mark?274:24}" y="${mark?275:280}" font-family="Montserrat,'Segoe UI',sans-serif" font-weight="500" font-size="${mark?62:88}" textLength="${mark?700:950}" lengthAdjust="spacing"><tspan fill="#8cc63f">STOCK </tspan><tspan fill="#6dcfe8">COUNT</tspan></text></svg>`}
+document.getElementById('wgrid').innerHTML=W.map(([n,t,d,m])=>`<article class="card"><header><h2>${t}</h2><span class="num">Option ${n}</span></header>
+<div class="panel l w">${lockup(m,false)}</div><div class="panel d w">${lockup(m,true)}</div>
+${m?`<div class="sizes"><svg width="96" height="96"><use href="#${m}" width="96" height="96"/></svg><svg width="48" height="48"><use href="#${m}" width="48" height="48"/></svg><svg width="29" height="29"><use href="#${m}" width="29" height="29"/></svg><svg width="16" height="16"><use href="#${m}" width="16" height="16"/></svg></div>`:''}
+<p class="note">${d}</p></article>`).join('');
+
+const G=[["1","Gold E","A chunky rounded E, built to match the weight of your G. Ties to the Evolved name.","ge"],
+["2","Crate Stack","Six gold crates stacked in a pyramid. Reads as inventory. My pick.","gc"],
+["3","Counted Check","A thick gold check inside a rounded square. Means counted and correct.","gk"],
+["4","Gold Shelf","Three shelves with boxes. Literal and easy to understand, a bit detailed when small.","gs"],
+["5","Scan Beam","Scanner corners with a glowing beam across the middle. Says scan first.","gb"],
+["6","Tally Slash","Four gold tally bars with a white slash. Counting, the old-school way.","gt"]];
+const glock=m=>`<svg class="wl" viewBox="0 0 1000 300" role="img" aria-label="Evolved Stock Count"><use href="#${m}" x="10" y="40" width="220" height="220"/>
+<text x="262" y="165" font-family="Montserrat,'Segoe UI',sans-serif" font-weight="800" font-size="140" fill="#fff" textLength="722" lengthAdjust="spacingAndGlyphs">EVOLVED</text>
+<text x="266" y="255" font-family="Montserrat,'Segoe UI',sans-serif" font-weight="800" font-size="76" fill="url(#gg)" textLength="714" lengthAdjust="spacingAndGlyphs">STOCK COUNT</text></svg>`;
+document.getElementById('ggrid').innerHTML=G.map(([n,t,d,m])=>`<article class="card"><header><h2>${t}</h2><span class="num">Option ${n}</span></header>
+<div class="panel" style="background:#05050f;border-color:#05050f;padding:18px">${glock(m)}</div>
+<div class="sizes" style="background:#05050f;border-radius:10px;padding:12px"><svg width="96" height="96"><use href="#${m}" width="96" height="96"/></svg><svg width="48" height="48"><use href="#${m}" width="48" height="48"/></svg><svg width="29" height="29"><use href="#${m}" width="29" height="29"/></svg><svg width="16" height="16"><use href="#${m}" width="16" height="16"/></svg></div>
+<p class="note">${d}</p></article>`).join('');
+
+const B=[["1","Solid Gold","A solid gold square with the barcode cut out in black. Boldest and clearest small. My pick.","b1"],
+["2","Gold Outline","A glowing gold outline with gold bars inside. Lighter and more modern.","b2"],
+["3","Two-Tone Gold","Left half deeper gold, right half bright gold, a nod to the split in the washer fluid logo.","b3"],
+["4","With Scan Beam","Solid gold with a white-hot beam across it. Best for the opening screen.","b4"]];
+document.getElementById('bgrid').innerHTML=B.map(([n,t,d,m])=>`<article class="card"><header><h2>${t}</h2><span class="num">Option ${n}</span></header>
+<div class="panel" style="background:#05050f;border-color:#05050f;padding:18px">${glock(m)}</div>
+<div class="sizes" style="background:#05050f;border-radius:10px;padding:12px"><svg width="96" height="96"><use href="#${m}" width="96" height="96"/></svg><svg width="48" height="48"><use href="#${m}" width="48" height="48"/></svg><svg width="29" height="29"><use href="#${m}" width="29" height="29"/></svg><svg width="16" height="16"><use href="#${m}" width="16" height="16"/></svg></div>
+<p class="note">${d}</p></article>`).join('');
+
+const H=[["1","Barcode in Frame","Gold barcode bars inside glowing gold scanner corners, no box. Lightest and most open. My pick.","h1"],
+["2","Gold Box in Frame","The solid gold barcode box wrapped by scanner corners. Strongest at tiny sizes.","h2"],
+["3","Frame with Beam","Barcode in the corners with a white-hot beam across it. Best for the opening screen.","h3"]];
+document.getElementById('hgrid').innerHTML=H.map(([n,t,d,m])=>`<article class="card"><header><h2>${t}</h2><span class="num">Option ${n}</span></header>
+<div class="panel" style="background:#05050f;border-color:#05050f;padding:18px">${glock(m)}</div>
+<div class="sizes" style="background:#05050f;border-radius:10px;padding:12px"><svg width="96" height="96"><use href="#${m}" width="96" height="96"/></svg><svg width="48" height="48"><use href="#${m}" width="48" height="48"/></svg><svg width="29" height="29"><use href="#${m}" width="29" height="29"/></svg><svg width="16" height="16"><use href="#${m}" width="16" height="16"/></svg></div>
+<p class="note">${d}</p></article>`).join('');
+
+const S=[["1","Scan Frame","Exactly your screenshot: white corners and a gold beam, with the Evolved lettering.","s1"],
+["2","Gold Frame","Glowing gold corners and a gold beam. All gold, most on brand. My pick.","s2"],
+["3","Frame with Barcode Hint","White corners, a faint gold barcode behind the beam. Ties in the Barcode Box you liked.","s3"]];
+document.getElementById('sgrid').innerHTML=S.map(([n,t,d,m])=>`<article class="card"><header><h2>${t}</h2><span class="num">Option ${n}</span></header>
+<div class="panel" style="background:#05050f;border-color:#05050f;padding:18px">${glock(m)}</div>
+<div class="sizes" style="background:#05050f;border-radius:10px;padding:12px"><svg width="96" height="96"><use href="#${m}" width="96" height="96"/></svg><svg width="48" height="48"><use href="#${m}" width="48" height="48"/></svg><svg width="29" height="29"><use href="#${m}" width="29" height="29"/></svg><svg width="16" height="16"><use href="#${m}" width="16" height="16"/></svg></div>
+<p class="note">${d}</p></article>`).join('');
+const g=document.getElementById('grid');
+const sz=[64,40,29,16];
+g.innerHTML=opts.map(([n,t,d])=>{
+const id='#i'+n;
+const lock=`<div class="lock"><svg><use href="${id}" width="44" height="44"/></svg><div class="wm"><span class="a">Evolved</span><span class="b">Stock Count</span></div></div>`;
+return `<article class="card"><header><h2>${t}</h2><span class="num">Option ${n}</span></header>
+<div class="hero"><svg class="big"><use href="${id}" width="128" height="128"/></svg>
+<div><div class="sizes">${sz.map(s=>`<svg width="${s}" height="${s}"><use href="${id}" width="${s}" height="${s}"/></svg>`).join('')}</div><p class="note" style="margin-top:6px">64, 40, 29 and 16 pixels</p></div></div>
+<p class="note">${d}</p>
+<div class="panels"><div class="panel l">${lock}</div><div class="panel d">${lock}</div></div></article>`}).join('');
+</script>
+</body>
+</html>

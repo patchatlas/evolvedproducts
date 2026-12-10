@@ -1,0 +1,53 @@
+/* fix2 block from the live dashboard, Dec 8 late (latest). Right corner = light/dark; top Light button hidden; Colors choice only in Setup. */
+
+:root[data-scheme="blue"]{--gold:#4a8bf5;--gold-hi:#8fb6fa;--gold-dim:#1f5fd6;--edge-hi:#4a8bf5;--amber:#3ddc84;--metal:linear-gradient(180deg,#6aa0f6 0%,#4a86f0 35%,#1f5fd6 100%);--metal-edge:#174aa8;--metal-ink:#fff}
+:root[data-plate="gun"]:not(#z) .deck{box-shadow:0 0 0 1px rgba(74,139,245,.2),0 14px 30px rgba(0,0,0,.28)!important}
+:root[data-scheme="blue"][data-theme="light"]{--gold:#1f5fd6;--gold-hi:#174aa8;--gold-dim:#8fb0ee;--edge-hi:#1f5fd6}
+:root[data-theme="light"] .logo img,:root[data-theme="light"][data-scheme="blue"]:not(#z) .logo img{background:none!important;padding:0!important;border-radius:0!important}
+@media(max-width:760px){header.top{flex-direction:column!important;align-items:stretch!important;gap:8px}header.top .logo{flex:none!important;width:100%}header.top .hbtns{width:100%;justify-content:flex-start;flex-wrap:nowrap;gap:8px}header.top .hbtns .hfloat{flex-wrap:nowrap;justify-content:flex-start}header.top .hbtns .gear{padding:8px 12px;font-size:14px;white-space:nowrap}}
+header.top .logo{flex-direction:column!important;align-items:flex-start!important;gap:6px}header.top .logo b{display:block}
+:root[data-scheme="blue"]:not(#z) .deck .keys button{background:var(--metal)!important;color:#fff!important;border-color:#174aa8!important;text-shadow:none!important}
+html:root:not(#z) img.glogo,html:root:not(#z) img.glogoWide,html:root:not(#z) .logo img{background:none!important;background-color:transparent!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
+/* STYLE 6 FACEPLATE (Tyler Dec 8, option A): Blue and green look = anodized gunmetal plate with blue edge glow, no screws; right corner = sun-moon light/dark button, left corner empty */
+:root[data-plate="gun"]:not(#z) .deck{background:#2d3238!important;border:2px solid #1f5fd6!important;border-image:none!important;border-radius:12px!important;box-shadow:0 0 0 4px #3b4048,0 0 18px rgba(74,139,245,.35)!important}
+:root[data-plate="gun"][data-theme="light"]:not(#z) .deck{background:#c3cad4!important;box-shadow:0 0 0 4px #aab2bd,0 0 14px rgba(31,95,214,.25)!important}
+:root[data-plate="gun"]:not(#z) .deck .chatlog,:root[data-plate="gun"]:not(#z) .deck .talk{background:#0d1117!important;border:2px solid #1f5fd6!important;border-radius:6px!important}
+:root[data-plate="gun"]:not(#z) .deck .talk{border-radius:24px!important}
+:root[data-plate="gun"][data-theme="light"]:not(#z) .deck .chatlog,:root[data-plate="gun"][data-theme="light"]:not(#z) .deck .talk{background:#fff!important;border-color:#174aa8!important}
+:root[data-plate="gun"]:not(#z) .deck .label{color:#cfd6df}
+:root[data-plate="gun"][data-theme="light"]:not(#z) .deck .label{color:#1c2330}
+
+/* THEME CIRCLE (Tyler Dec 8): right corner button on every look = half gold / half blue circle, no text; tap switches Colors Gold <-> Blue and green */
+:root:not(#z) .deck .dials>.dial:last-child{display:block!important;width:32px!important;height:32px!important;border-radius:50%!important;border:2px solid #6e4c0a!important;background:#1a1408!important;box-shadow:inset 0 0 6px rgba(0,0,0,.5)!important;cursor:pointer;position:relative}
+:root[data-theme="light"]:not(#z) .deck .dials>.dial:last-child{background:#fffdf8!important;border-color:#8a6416!important;box-shadow:inset 0 0 4px rgba(110,76,10,.25)!important}
+:root[data-scheme="blue"]:not(#z) .deck .dials>.dial:last-child{background:#1f242a!important;border-color:#1f5fd6!important}
+:root[data-scheme="blue"][data-theme="light"]:not(#z) .deck .dials>.dial:last-child{background:#eef2f8!important;border-color:#174aa8!important}
+:root:not(#z) .deck .dials>.dial:last-child::after{content:"";position:absolute;left:5px;right:5px;top:5px;bottom:5px;height:auto;border-radius:50%;background:linear-gradient(90deg,#e8b00c 50%,#2563eb 50%);border:1.5px solid #111;transform:none;-webkit-mask:none;mask:none}
+:root[data-scheme="blue"]:not(#z) .deck .keys .btn,:root[data-scheme="blue"]:not(#z) .deck .keys label{background:linear-gradient(180deg,#6aa0f6 0%,#4a86f0 35%,#1f5fd6 100%)!important;color:#fff!important;border-color:#174aa8!important;text-shadow:none!important}
+/* LEFT BUTTON: faceplate switch (half gold / half gunmetal) */
+:root:not(#z) .deck .dials>.dial:first-child{display:block!important;visibility:visible!important;width:32px!important;height:32px!important;border-radius:50%!important;border:2px solid #6e4c0a!important;background:#1a1408!important;box-shadow:inset 0 0 6px rgba(0,0,0,.5)!important;cursor:pointer;position:relative}
+:root[data-theme="light"]:not(#z) .deck .dials>.dial:first-child{background:#fffdf8!important;border-color:#8a6416!important;box-shadow:inset 0 0 4px rgba(110,76,10,.25)!important}
+:root[data-scheme="blue"]:not(#z) .deck .dials>.dial:first-child{background:#1f242a!important;border-color:#1f5fd6!important}
+:root[data-scheme="blue"][data-theme="light"]:not(#z) .deck .dials>.dial:first-child{background:#eef2f8!important;border-color:#174aa8!important}
+:root:not(#z) .deck .dials>.dial:first-child::after{content:"";position:absolute;left:5px;right:5px;top:5px;bottom:5px;height:auto;border-radius:50%;background:linear-gradient(90deg,#e8b00c 50%,#2a1f08 50%);border:1.5px solid #111;transform:none;-webkit-mask:none;mask:none}
+/* GOLD LOOK + GUNMETAL PLATE: gold trim, never blue (Tyler Dec 8) */
+:root[data-scheme="gold"][data-plate="gun"]:not(#z) .deck{border-color:#b48a2c!important;box-shadow:0 0 0 4px #3b4048,0 0 18px rgba(214,170,60,.35)!important}
+:root[data-scheme="gold"][data-plate="gun"]:not(#z) .deck .chatlog,:root[data-scheme="gold"][data-plate="gun"]:not(#z) .deck .talk{border-color:#a67c24!important}
+:root[data-scheme="gold"][data-plate="gun"][data-theme="light"]:not(#z) .deck{border-color:#a67c24!important;box-shadow:0 0 0 4px #aab2bd,0 0 14px rgba(180,138,44,.3)!important}
+:root[data-scheme="gold"][data-plate="gun"][data-theme="light"]:not(#z) .deck .chatlog,:root[data-scheme="gold"][data-plate="gun"][data-theme="light"]:not(#z) .deck .talk{border-color:#8a6416!important}
+:root[data-scheme="blue"]:not(#z) .deck .dials>.dial:first-child::after{background:linear-gradient(90deg,#8a929d 50%,#0d1117 50%)}
+:root:not(#z) .deck .dials>.dial:last-child::after{background:linear-gradient(90deg,#17181c 50%,#f5f2ea 50%)!important;border:1.5px solid #8a8f98}
+#themeBtn{display:none!important}
+
+/* JS (corner buttons) */
+</style><script>(function(){var R=document.documentElement;
+function sch(){return R.dataset.scheme==='blue'?'blue':'gold'}
+function plate(){var v=null;try{v=localStorage.getItem('goldiePlate2')}catch(e){}if(sch()==='blue')return v==='plain'?'plain':'gun';var m=R.dataset.theme==='light'?'light':'dark';try{v=localStorage.getItem('goldieChatFrame2-'+m)}catch(e){v=null}return v==='gold'||v==='reg'?v:(m==='light'?'gold':'reg')}
+window.__plateChat=function(){return plate()==='gold'?'gold':'reg'};
+function ap(){R.dataset.plate=plate();R.setAttribute('data-chat',window.__plateChat())}
+ap();new MutationObserver(ap).observe(R,{attributes:true,attributeFilter:['data-scheme','data-theme']});
+document.addEventListener('click',function(e){var d=e.target.closest&&e.target.closest('.deck .dials>.dial');if(!d)return;e.stopImmediatePropagation();e.preventDefault();
+if(d.matches(':last-child')){var tb=document.getElementById('themeBtn');if(tb)tb.click()}
+else{var n2,k;if(sch()==='blue'){n2=plate()==='gun'?'plain':'gun';k='goldiePlate2'}else{n2=plate()==='gold'?'reg':'gold';k='goldieChatFrame2-'+(R.dataset.theme==='light'?'light':'dark')}try{localStorage.setItem(k,n2)}catch(e){}ap()}},true);
+function lab(){document.querySelectorAll('.deck .dials>.dial').forEach(function(d){var r=d.matches(':last-child');d.setAttribute('aria-label',r?'Light or dark':'Switch faceplate');d.title=r?'Switch light and dark':'Switch faceplate'})}
+document.addEventListener('DOMContentLoaded',lab);setTimeout(lab,1500)})()</script>

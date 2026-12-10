@@ -1,0 +1,5 @@
+/* Faceplate button = small flat dot (Tyler Dec 8, option D). Replaces the round raised brushed-gold button. Works in all looks; gold look gets flat gold color. */
+:root:not(#z):not(#y) .deck .dials>.dial:first-child{border-radius:50%!important;width:20px!important;height:20px!important;min-width:0!important;margin:6px!important;box-shadow:none!important;transform:none}
+:root:not(#z):not(#y) .deck .dials>.dial:first-child::after,:root:not(#z):not(#y) .deck .dials>.dial:first-child::before{display:none!important;content:none!important}
+:root[data-scheme="gold"]:not(#z):not(#y) .deck .dials>.dial:first-child{background:radial-gradient(circle at 34% 28%,#fffbe0 0%,#fbe58a 22%,#e3b93c 52%,#b8861f 80%,#8f6612 100%)!important;border:1px solid #7a5810!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.85),inset 0 -2px 3px rgba(90,60,5,.55),0 1px 3px rgba(0,0,0,.5)!important}
+:root[data-scheme="gold"]:not(#z):not(#y) .deck .dials>.dial:first-child:hover{filter:brightness(1.1)}
