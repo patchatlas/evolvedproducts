@@ -13,7 +13,7 @@ SITE = "https://evolvedproducts.us"
 EMAIL = "Tyler@evolvedproducts.us"
 PHONE = "1-866-727-9411"
 # Set to False at launch: preview builds tell search engines not to index.
-NOINDEX = True
+NOINDEX = False
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 ORG = {
